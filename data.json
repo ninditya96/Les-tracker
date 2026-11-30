@@ -3,7 +3,7 @@
   "murid": [
     {"id":"s1","nama":"Varel","tarif":25000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
     {"id":"s2","nama":"Calista","tarif":30000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
-    {"id":"s3","nama":"Murid 3","tarif":50000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
+    {"id":"s3","nama":"Nadia","tarif":50000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
     {"id":"s4","nama":"Murid 4","tarif":50000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
     {"id":"s5","nama":"Murid 5","tarif":50000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
     {"id":"s6","nama":"Murid 6","tarif":50000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
