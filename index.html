@@ -131,12 +131,15 @@ input.f:focus{outline:2px solid #bfdbfe;border-color:var(--pri)}
 .rk{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .rkp{display:flex;justify-content:center;background:linear-gradient(135deg,#f7f3ff,#eef5ff);border-radius:14px;padding:14px}
 .rkp canvas{width:100%;max-width:360px;height:auto;border-radius:12px;box-shadow:var(--sh)}
+button.me{font:inherit;font-size:13px;font-weight:500;color:#475569;background:#fff;cursor:pointer;text-align:left;width:100%}
+button.me:hover{background:#f8fafc}
+.dlg ol{margin:6px 0 12px;padding-left:20px;font-size:14px}.dlg li{margin-bottom:3px}
 </style>
 </head>
 <body>
 <nav class="side" id="side"></nav>
 <main class="wrap" id="app"></main>
-<div id="sheet"></div><div id="toast"></div>
+<div id="sheet"></div><div id="dlg" class="dlg"></div><div id="toast"></div>
 <script>
 let D={title:'Catatan Les',students:[],att:{},pay:{}};
 const $=s=>document.querySelector(s);
@@ -164,7 +167,7 @@ const actv=()=>D.students.filter(s=>!s.a);
 const listM=()=>D.students.filter(s=>!s.a||cnt(s.id)>0);
 let art=null,ed=false,armDel=false,tm;
 function toast(t){const e=$('#toast');e.innerHTML='<div class="toast">'+esc(t)+'</div>';clearTimeout(toast.t);toast.t=setTimeout(()=>e.innerHTML='',2200)}
-function save(){if(!art)return;toast('Menyimpan…');clearTimeout(tm);tm=setTimeout(async()=>{try{await art.publish(buildDoc())}catch(e){toast('Gagal menyimpan, coba lagi')}},1400)}
+function save(){if(!GH||!ed)return;toast('Menyimpan…');dirty=true;clearTimeout(tm);tm=setTimeout(push,1200)}
 function tg(k,id){if(!ed)return;let a=D.att[k]||[];a=a.includes(id)?a.filter(x=>x!==id):[...a,id];if(a.length)D.att[k]=a;else delete D.att[k];save();render()}
 function setMonth(d){M+=d;if(M<0){M=11;Y--}if(M>11){M=0;Y++}LS('ym',Y+'-'+M);render()}
 function setWeek(d){WK=new Date(WK.getFullYear(),WK.getMonth(),WK.getDate()+7*d);LS('wk',keyOf(WK));render()}
@@ -247,8 +250,8 @@ const ic=n=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 function render(){
   const h=(location.hash.slice(1)||'beranda'),st=h.startsWith('anak-'),tab=st?'database':h,lg=esc(D.title.trim().charAt(0).toUpperCase()||'C');
   const T=[['beranda','home','Beranda'],['database','db','Database'],['kalender','cal','Kalender']];
-  $('#side').innerHTML=`<div class="brand">${dc("sp","left:28px;top:-8px;width:13px;height:13px")}<div class="logo">${lg}</div><b>${esc(D.title)}</b></div><div class="nl">Menu</div>`+T.map(t=>`<button class="nv ${tab===t[0]?'on':''}" data-go="${t[0]}">${ic(t[1])}<span>${t[2]}</span></button>`).join('')+`<div class="stk">${dc("sm","right:12px;top:-16px;width:36px;height:36px;transform:rotate(10deg)")}${dc("sl","right:14px;bottom:12px;width:16px;height:16px")}${dc("sp","right:38px;bottom:20px;width:10px;height:10px")}<b>Semangat ngajar!</b>Rekap rapi, orang tua senang.</div><div class="me"><i class="dot ${ed?'ed':''}"></i>Hanya lihat</div>`;
-  $('#app').innerHTML=`<div class="top"><div class="logo">${lg}</div><b>${esc(D.title)}</b><div class="sp"></div><span class="chip ${ed?'ok':''}">${ed?'Mode edit':'Hanya lihat'}</span></div>`+(st?vStu(h.slice(5)):h==='kalender'?vCal():h==='database'?vDb():vHome());
+  $('#side').innerHTML=`<div class="brand">${dc("sp","left:28px;top:-8px;width:13px;height:13px")}<div class="logo">${lg}</div><b>${esc(D.title)}</b></div><div class="nl">Menu</div>`+T.map(t=>`<button class="nv ${tab===t[0]?'on':''}" data-go="${t[0]}">${ic(t[1])}<span>${t[2]}</span></button>`).join('')+`<div class="stk">${dc("sm","right:12px;top:-16px;width:36px;height:36px;transform:rotate(10deg)")}${dc("sl","right:14px;bottom:12px;width:16px;height:16px")}${dc("sp","right:38px;bottom:20px;width:10px;height:10px")}<b>Semangat ngajar!</b>Rekap rapi, orang tua senang.</div><button class="me" data-login="1"><i class="dot ${ed?'ed':''}"></i>${ed?'Mode edit · Keluar':'Hanya lihat · Masuk'}</button>`;
+  $('#app').innerHTML=`<div class="top"><div class="logo">${lg}</div><b>${esc(D.title)}</b><div class="sp"></div><button class="chip ${ed?'ok':''}" data-login="1" style="border:0;font:inherit;font-size:12px;font-weight:600;cursor:pointer">${ed?'Mode edit':'Masuk edit'}</button></div>`+(st?vStu(h.slice(5)):h==='kalender'?vCal():h==='database'?vDb():vHome());
   $('#sheet').innerHTML=vSheet();
   if(st)rkDraw(h.slice(5));
 }
@@ -324,9 +327,13 @@ function recap(id){
   return `Rekap Les ${MN[M]} ${Y}\nNama: ${s.n}\nHadir: ${days.length} kali\nTanggal: ${days.join(', ')||'-'}\nTarif: ${rp(s.r)} / les\nTotal: ${rp(days.length*s.r)}\nStatus: ${paid(id)?'Lunas ✓':'Belum lunas'}`;
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-mo],[data-wk],[data-cm],[data-day],[data-tg],[data-pay],[data-copy],[data-close],[data-jm],[data-add],[data-del],[data-arch],[data-rk],[data-rkw],[data-rkdl],[data-rkcp]');if(!t)return;
+  const t=e.target.closest('[data-go],[data-mo],[data-wk],[data-cm],[data-day],[data-tg],[data-pay],[data-copy],[data-close],[data-jm],[data-add],[data-del],[data-arch],[data-rk],[data-rkw],[data-rkdl],[data-rkcp],[data-login],[data-login-go],[data-logout],[data-dclose]');if(!t)return;
   const d=t.dataset;
   if(d.close!==undefined){if(e.target.closest('.sheet')&&!t.classList.contains('btn'))return;openDay=null;LS('od',null);render();return}
+  if(d.login){dlgOpen();return}
+  if(d.loginGo!==undefined){ghLogin();return}
+  if(d.logout!==undefined){ghLogout();return}
+  if(d.dclose!==undefined){if(e.target.closest('.sheet')&&!t.classList.contains('btn'))return;$('#dlg').innerHTML='';return}
   if(d.rk){RK.m=d.rk;LS('rm',RK.m);render();return}
   if(d.rkw){setWeek(+d.rkw);return}
   if(d.rkdl){rkDl(d.rkdl);return}
@@ -361,10 +368,49 @@ function load(j){
   L.forEach((m,i)=>{const id=st[i].id;(m.hadir||[]).forEach(d=>{d=nd(d);(att[d]=att[d]||[]).push(id)});(m.lunas||[]).forEach(mo=>{mo=nd(mo);(pay[mo]=pay[mo]||{})[id]=1})});
   D={title:j.judul||'Catatan Les',students:st,att,pay};document.title=D.title;
 }
+let GH=null,SHA=null,busy=false,dirty=false;
+try{GH=JSON.parse(LS('gh')||'null')}catch(e){}
+const b64=t=>{let q='';new TextEncoder().encode(t).forEach(x=>q+=String.fromCharCode(x));return btoa(q)};
+const unb64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const api=(path,o)=>{o=o||{};return fetch('https://api.github.com/repos/'+GH.repo+'/contents/'+path+(o.method?'':'?ref='+encodeURIComponent(GH.branch||'main')),{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+GH.token}})};
+async function ghLoad(){const r=await api('data.json');if(!r.ok)throw r.status;const j=await r.json();SHA=j.sha;load(JSON.parse(unb64(j.content)))}
+function dump(){
+  const att={};Object.keys(D.att).forEach(k=>D.att[k].forEach(id=>(att[id]=att[id]||[]).push(k)));
+  const rows=D.students.map(s=>JSON.stringify({id:s.id,nama:s.n,tarif:s.r,catatan:s.c||'',aktif:!s.a,hadir:(att[s.id]||[]).sort(),lunas:Object.keys(D.pay).filter(m=>D.pay[m][s.id]).sort()}));
+  return '{\n  "judul": '+JSON.stringify(D.title)+',\n  "murid": [\n'+rows.map(r=>'    '+r).join(',\n')+'\n  ]\n}\n';
+}
+async function push(){
+  if(busy)return;busy=true;dirty=false;
+  try{
+    const r=await api('data.json',{method:'PUT',body:JSON.stringify({message:'Update catatan les',content:b64(dump()),sha:SHA,branch:GH.branch||'main'})});
+    if(r.ok){const j=await r.json();SHA=j.content.sha;toast('Tersimpan ke GitHub ✓')}
+    else if(r.status===409||r.status===422)toast('Data di GitHub berubah. Muat ulang halaman, lalu ulangi.')
+    else if(r.status===401||r.status===403||r.status===404)toast('Token ditolak. Cek izin Contents: Read and write.')
+    else toast('Gagal menyimpan ('+r.status+')');
+  }catch(e){toast('Gagal menyimpan, periksa koneksi')}
+  busy=false;if(dirty)push();
+}
+function dlgOpen(){
+  const g=GH||{},guess=location.hostname.endsWith('github.io')?location.hostname.split('.')[0]+'/'+(location.pathname.split('/')[1]||''):'';
+  $('#dlg').innerHTML=ed?`<div class="ov" data-dclose="1"><div class="sheet"><h2 style="margin-top:0">Mode edit aktif</h2><p class="mut">Tersambung ke <b>${esc(GH.repo)}</b>. Setiap perubahan disimpan sebagai commit di GitHub.</p><div class="acts"><button class="btn off" data-dclose="1">Tutup</button><button class="btn" data-logout="1">Keluar dari mode edit</button></div></div></div>`
+  :`<div class="ov" data-dclose="1"><div class="sheet"><h2 style="margin-top:0">Masuk untuk mengedit</h2><p class="mut" style="margin:0 0 4px">Buat token sekali saja di GitHub:</p><ol class="mut"><li>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</li><li>Repository access: Only select repositories, pilih repo ini</li><li>Permissions → Contents: Read and write</li><li>Generate, salin token, tempel di bawah</li></ol><label class="l">Repository</label><input class="f" id="ghr" value="${esc(g.repo||guess)}" placeholder="namakamu/nama-repo"><label class="l">Branch</label><input class="f" id="ghb" value="${esc(g.branch||'main')}"><label class="l">Token</label><input class="f" id="ght" type="password" autocomplete="off" placeholder="github_pat_..."><div id="gherr" style="color:#b91c1c;font-size:14px;margin-bottom:8px"></div><p class="mut" style="margin:0 0 10px;font-size:13px">Token hanya disimpan di browser ini. Jangan dipakai di perangkat bersama.</p><div class="acts" style="margin:0"><button class="btn off" data-dclose="1">Batal</button><button class="btn" data-login-go="1">Masuk</button></div></div></div>`;
+}
+async function ghLogin(){
+  const repo=$('#ghr').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),branch=$('#ghb').value.trim()||'main',token=$('#ght').value.trim(),er=$('#gherr');
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){er.textContent='Isi repository (namakamu/nama-repo) dan token.';return}
+  GH={repo,branch,token};er.textContent='Memeriksa…';
+  try{await ghLoad();LS('gh',JSON.stringify(GH));ed=true;$('#dlg').innerHTML='';render();toast('Mode edit aktif ✓')}
+  catch(e){GH=null;er.textContent=(e===401||e===403)?'Token ditolak. Pastikan izin Contents: Read and write untuk repo ini.':e===404?'Repository atau data.json tidak ditemukan. Cek nama repo dan branch.':'Gagal tersambung. Periksa koneksi lalu coba lagi.'}
+}
+function ghLogout(){LS('gh',null);GH=null;ed=false;SHA=null;$('#dlg').innerHTML='';render();toast('Keluar dari mode edit')}
 (async()=>{
   $('#app').innerHTML='<p class="mut" style="padding:20px">Memuat catatan…</p>';
-  try{const r=await fetch('data.json?v='+Date.now());if(!r.ok)throw new Error(r.status);load(await r.json())}
-  catch(e){$('#app').innerHTML='<div class="card"><h2 style="margin-top:0">Data belum bisa dimuat</h2><p class="mut">Pastikan file data.json ada di folder yang sama dengan index.html dan isinya valid (cek koma dan tanda kutip). Buka lewat alamat GitHub Pages, bukan dengan klik dua kali file di komputer.</p></div>';return}
+  let ok=false;
+  if(GH&&GH.token){try{await ghLoad();ed=true;ok=true}catch(e){if(e===401||e===403){LS('gh',null);GH=null;toast('Token tidak berlaku, masuk lagi untuk mengedit')}}}
+  if(!ok){
+    try{const r=await fetch('data.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);load(await r.json())}
+    catch(e){$('#app').innerHTML='<div class="card"><h2 style="margin-top:0">Data belum bisa dimuat</h2><p class="mut">Pastikan file data.json ada di folder yang sama dengan index.html dan isinya valid (cek koma dan tanda kutip). Buka lewat alamat GitHub Pages, bukan dengan klik dua kali file di komputer.</p></div>';return}
+  }
   render();
 })();
 </script></body></html>
