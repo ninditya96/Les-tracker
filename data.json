@@ -1,7 +1,7 @@
 {
   "judul": "Catatan Les",
   "murid": [
-    {"id":"s1","nama":"Varel","tarif":50000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
+    {"id":"s1","nama":"Varel","tarif":25000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
     {"id":"s2","nama":"Murid 2","tarif":50000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
     {"id":"s3","nama":"Murid 3","tarif":50000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
     {"id":"s4","nama":"Murid 4","tarif":50000,"catatan":"","aktif":true,"hadir":[],"lunas":[]},
