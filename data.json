@@ -1,0 +1,18 @@
+{
+  "judul": "Catatan Les",
+  "murid": [
+    {"id": "s1", "nama": "Murid 1", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s2", "nama": "Murid 2", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s3", "nama": "Murid 3", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s4", "nama": "Murid 4", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s5", "nama": "Murid 5", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s6", "nama": "Murid 6", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s7", "nama": "Murid 7", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s8", "nama": "Murid 8", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s9", "nama": "Murid 9", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s10", "nama": "Murid 10", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s11", "nama": "Murid 11", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s12", "nama": "Murid 12", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []},
+    {"id": "s13", "nama": "Murid 13", "tarif": 50000, "catatan": "", "aktif": true, "hadir": [], "lunas": []}
+  ]
+}
