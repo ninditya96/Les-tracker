@@ -8,7 +8,7 @@
     {"id":"s5","nama":"Azam","tarif":25000,"catatan":"","aktif":true,"hadir":["2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-30"],"lunas":[]},
     {"id":"s6","nama":"Hafidz","tarif":30000,"catatan":"","aktif":true,"hadir":["2026-11-18"],"lunas":[]},
     {"id":"s7","nama":"Nabila","tarif":25000,"catatan":"","aktif":true,"hadir":["2026-11-17","2026-11-19","2026-11-27"],"lunas":[]},
-    {"id":"s8","nama":"Kenzo","tarif":25000,"catatan":"","aktif":true,"hadir":["2026-11-17","2026-11-23"],"lunas":[]},
+    {"id":"s8","nama":"Kenzo","tarif":25000,"catatan":"","aktif":true,"hadir":["2026-11-10","2026-11-17","2026-11-23"],"lunas":[]},
     {"id":"s9","nama":"Hanifa","tarif":25000,"catatan":"","aktif":true,"hadir":["2026-11-26"],"lunas":[]},
     {"id":"s10","nama":"Nisa","tarif":25000,"catatan":"","aktif":true,"hadir":["2026-11-16","2026-11-23"],"lunas":[]},
     {"id":"s11","nama":"Syifa","tarif":25000,"catatan":"","aktif":true,"hadir":["2026-11-16","2026-11-19","2026-11-23","2026-11-26","2026-11-27"],"lunas":[]},
